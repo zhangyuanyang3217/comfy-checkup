@@ -1,0 +1,24 @@
+name: "误报/漏检 / False positive or missed check"
+description: "模型分类不对、清单多报或漏报 / Wrong model folder, extra or missing manifest entries"
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: "发生了什么 / What happened"
+      description: "实际输出 vs 期望输出 / Actual vs expected output"
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: "最小工作流片段 / Minimal workflow snippet"
+      description: "能复现的最小 JSON（删掉无关节点）/ Minimal JSON that reproduces it"
+      render: json
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "版本 / Version"
+      description: "comfy-checkup --version 的输出"

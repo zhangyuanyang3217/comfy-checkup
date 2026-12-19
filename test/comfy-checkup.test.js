@@ -116,3 +116,102 @@ test("CLI exit codes: 0 clean, 1 unknown, 2 bad input", () => {
   assert.equal(spawnSync("node", [bin, "/tmp/cc-unknown.json", "--allow-unknown"]).status, 0);
   assert.equal(spawnSync("node", [bin, "/nonexistent.json"]).status, 2);
 });
+
+import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { scanLocal, checkLocal, checkLocalDir } from "../src/local.js";
+import { validateRegistry } from "../src/registry-validate.js";
+import { registry } from "../src/manifest.js";
+
+function fakeComfy({ packs = [], models = [] } = {}) {
+  const root = mkdtempSync(join(tmpdir(), "cc-comfy-"));
+  for (const p of packs) mkdirSync(join(root, "custom_nodes", p), { recursive: true });
+  for (const m of models) {
+    mkdirSync(join(root, m, ".."), { recursive: true });
+    writeFileSync(join(root, m), "x");
+  }
+  mkdirSync(join(root, "custom_nodes"), { recursive: true });
+  mkdirSync(join(root, "models"), { recursive: true });
+  return root;
+}
+
+test("registry is valid and expanded", () => {
+  assert.deepEqual(validateRegistry(registry), []);
+  assert.ok(registry.packs.length >= 40, `packs=${registry.packs.length}`);
+  const nodes = registry.packs.reduce((s, p) => s + p.nodes.length, 0);
+  assert.ok(nodes >= 1500, `nodes=${nodes}`);
+  assert.equal(packFor("ADE_AdjustPEManual").name, "ComfyUI-AnimateDiff-Evolved");
+  assert.equal(packFor("LayerColor: AutoAdjust").name, "ComfyUI_LayerStyle");
+  assert.equal(packFor("easy a1111Loader").name, "ComfyUI-Easy-Use");
+});
+
+test("registry validator catches duplicates", () => {
+  const bad = JSON.parse(JSON.stringify(registry));
+  bad.packs[1].nodes.push(bad.packs[2].nodes[0]);
+  assert.ok(validateRegistry(bad).some((e) => /claimed by both/.test(e)));
+});
+
+test("check-local: ready when packs and models are in place", () => {
+  const root = fakeComfy({
+    packs: ["ComfyUI-Impact-Pack", "ComfyUI-Impact-Subpack"],
+    models: [
+      "models/checkpoints/dreamshaperXL_v21TurboDPMSDE.safetensors",
+      "models/loras/detail-tweaker-xl.safetensors",
+      "models/ultralytics/bbox/face_yolov8m.pt",
+      "models/upscale_models/4x-UltraSharp.pth",
+    ],
+  });
+  const local = checkLocalDir(buildManifest(ui), root);
+  assert.equal(local.ready, true);
+  assert.equal(local.summary.packsInstalled, 2);
+  assert.equal(local.summary.modelsFound, 4);
+});
+
+test("check-local: missing pack, wrong-folder model, disabled pack", () => {
+  const root = fakeComfy({
+    packs: ["ComfyUI-Impact-Pack.disabled"],
+    models: [
+      "models/loras/dreamshaperXL_v21TurboDPMSDE.safetensors",
+      "models/loras/detail-tweaker-xl.safetensors",
+    ],
+  });
+  const local = checkLocal(buildManifest(ui), scanLocal(root));
+  assert.equal(local.ready, false);
+  const impact = local.packs.find((p) => p.name === "ComfyUI-Impact-Pack");
+  assert.equal(impact.installed, false);
+  assert.equal(impact.disabled, true);
+  assert.equal(local.packs.find((p) => p.name === "ComfyUI-Impact-Subpack").installed, false);
+  const ckpt = local.models.find((m) => m.file.startsWith("dreamshaper"));
+  assert.equal(ckpt.status, "elsewhere");
+  assert.equal(local.summary.modelsMissing, 2);
+});
+
+test("check-local: rejects a folder that is not ComfyUI", () => {
+  const root = mkdtempSync(join(tmpdir(), "cc-notcomfy-"));
+  assert.throws(() => checkLocalDir(buildManifest(ui), root), /does not look like a ComfyUI folder/);
+  assert.throws(() => checkLocalDir(buildManifest(ui), join(root, "nope")), /not a directory/);
+});
+
+test("CLI --check-local exit codes and zh/json output", () => {
+  const ready = fakeComfy({
+    packs: ["ComfyUI-Impact-Pack", "ComfyUI-Impact-Subpack"],
+    models: [
+      "models/checkpoints/dreamshaperXL_v21TurboDPMSDE.safetensors",
+      "models/loras/detail-tweaker-xl.safetensors",
+      "models/ultralytics/bbox/face_yolov8m.pt",
+      "models/upscale_models/4x-UltraSharp.pth",
+    ],
+  });
+  const ok = spawnSync("node", [bin, ex("ui-workflow.json"), "--check-local", ready, "--lang", "zh"], { encoding: "utf8" });
+  assert.equal(ok.status, 0);
+  assert.match(ok.stdout, /可以打开|可以直接打开/);
+  assert.match(ok.stdout, /✓ ComfyUI-Impact-Pack/);
+  const empty = fakeComfy();
+  const miss = spawnSync("node", [bin, ex("ui-workflow.json"), "--check-local", empty], { encoding: "utf8" });
+  assert.equal(miss.status, 1);
+  assert.match(miss.stdout, /MISSING/);
+  const js = spawnSync("node", [bin, ex("ui-workflow.json"), "--check-local", ready, "--json"], { encoding: "utf8" });
+  assert.equal(JSON.parse(js.stdout).localCheck.ready, true);
+  assert.equal(spawnSync("node", [bin, ex("ui-workflow.json"), "--check-local", "/nonexistent-dir"]).status, 2);
+});

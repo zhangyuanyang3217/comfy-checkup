@@ -1,0 +1,32 @@
+name: "补充注册表 / Add a node pack to the registry"
+description: "某个节点被报 unknown，或节点包映射不对 / A node shows as unknown, or a pack mapping is wrong"
+labels: ["registry"]
+body:
+  - type: input
+    id: node_type
+    attributes:
+      label: "节点类型 / Node type"
+      description: "工作流里报 unknown 的节点类型名，原文照抄 / The exact node type name reported as unknown"
+    validations:
+      required: true
+  - type: input
+    id: pack_repo
+    attributes:
+      label: "所属节点包仓库 / Pack repository"
+      description: "提供这个节点的 GitHub 仓库地址 / GitHub repo that registers this node"
+      placeholder: "https://github.com/owner/repo"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "核对依据 / Evidence"
+      description: "节点名在仓库源码的什么位置注册的（文件/链接）？我们只收录核对过的映射 / Where in the pack source is this node registered? We only add verified mappings."
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: "最小工作流片段 / Minimal workflow snippet"
+      description: "可选：能复现的最小 JSON 片段 / Optional minimal JSON that reproduces it"
+      render: json

@@ -2,7 +2,7 @@
   "bin": {
     "comfy-checkup": "bin/comfy-checkup.js"
   },
-  "description": "Dependency manifest for a ComfyUI workflow before you share it — which node packs to install, which models to download, which folder each goes in. 分享 ComfyUI 工作流前生成依赖清单，别人打开不再半屏红节点。",
+  "description": "ComfyUI workflow dependency manifest + local pre-flight check — node packs, models, folders, and what your install is missing. ComfyUI 工作流依赖清单与本机预检：缺哪些节点包和模型，打开前先知道。",
   "engines": {
     "node": ">=18"
   },
@@ -15,7 +15,9 @@
     "examples",
     "README.md",
     "README.zh-CN.md",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md"
   ],
   "keywords": [
     "comfyui",
@@ -33,10 +35,11 @@
   "scripts": {
     "make-example-png": "node scripts/make-example-png.mjs",
     "start": "node bin/comfy-checkup.js",
-    "test": "node --test"
+    "test": "node --test",
+    "validate-registry": "node scripts/validate-registry.mjs"
   },
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zhangyuanyang3217/comfy-checkup.git"
