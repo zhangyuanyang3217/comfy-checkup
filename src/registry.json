@@ -1,0 +1,454 @@
+{
+  "$comment": "Node-type -> node-pack registry. Only mappings verified against pack docs/repos are listed; anything else is reported as unknown rather than guessed. PRs welcome: add exact node type names under the pack that registers them, or a pattern if the pack stamps a namespace on every node.",
+  "inputKinds": {
+    "bbox_model_name": "ultralytics",
+    "checkpoint_name": "checkpoint",
+    "ckpt_name": "checkpoint",
+    "clip_name": "text_encoder",
+    "clip_name1": "text_encoder",
+    "clip_name2": "text_encoder",
+    "clip_name3": "text_encoder",
+    "clip_vision_name": "clip_vision",
+    "control_net_name": "controlnet",
+    "controlnet_name": "controlnet",
+    "gligen_name": "gligen",
+    "hypernetwork_name": "hypernetwork",
+    "ipadapter_file": "ipadapter",
+    "lora_name": "lora",
+    "model_name": "unknown",
+    "photomaker_model_name": "photomaker",
+    "sam_model_name": "sam",
+    "segm_model_name": "ultralytics",
+    "style_model_name": "style_model",
+    "unet_name": "diffusion_model",
+    "upscale_model_name": "upscale",
+    "vae_name": "vae"
+  },
+  "loaderKinds": {
+    "CLIPLoader": "text_encoder",
+    "CLIPLoaderGGUF": "text_encoder",
+    "CLIPVisionLoader": "clip_vision",
+    "CheckpointLoader": "checkpoint",
+    "CheckpointLoaderSimple": "checkpoint",
+    "CheckpointLoader|pysssss": "checkpoint",
+    "ControlNetLoader": "controlnet",
+    "DiffControlNetLoader": "controlnet",
+    "DualCLIPLoader": "text_encoder",
+    "DualCLIPLoaderGGUF": "text_encoder",
+    "GLIGENLoader": "gligen",
+    "HypernetworkLoader": "hypernetwork",
+    "IPAdapterModelLoader": "ipadapter",
+    "ImageOnlyCheckpointLoader": "checkpoint",
+    "LoraLoader": "lora",
+    "LoraLoaderModelOnly": "lora",
+    "PhotoMakerLoader": "photomaker",
+    "Power Lora Loader (rgthree)": "lora",
+    "SAMLoader": "sam",
+    "StyleModelLoader": "style_model",
+    "T2IAdapterLoader": "controlnet",
+    "TripleCLIPLoader": "text_encoder",
+    "UNETLoader": "diffusion_model",
+    "UltralyticsDetectorProvider": "ultralytics",
+    "UnetLoaderGGUF": "diffusion_model",
+    "UpscaleModelLoader": "upscale",
+    "VAELoader": "vae",
+    "VAELoaderGGUF": "vae"
+  },
+  "modelFolders": {
+    "animatediff": "models/animatediff_models",
+    "checkpoint": "models/checkpoints",
+    "clip_vision": "models/clip_vision",
+    "controlnet": "models/controlnet",
+    "diffusion_model": "models/diffusion_models",
+    "embedding": "models/embeddings",
+    "gligen": "models/gligen",
+    "hypernetwork": "models/hypernetworks",
+    "ipadapter": "models/ipadapter",
+    "lora": "models/loras",
+    "photomaker": "models/photomaker",
+    "sam": "models/sams",
+    "style_model": "models/style_models",
+    "text_encoder": "models/text_encoders",
+    "ultralytics": "models/ultralytics",
+    "unknown": "models/ (folder unknown — check the node)",
+    "upscale": "models/upscale_models",
+    "vae": "models/vae"
+  },
+  "packs": [
+    {
+      "builtin": true,
+      "name": "ComfyUI (core)",
+      "nodes": [
+        "CheckpointLoaderSimple",
+        "CheckpointLoader",
+        "CLIPTextEncode",
+        "CLIPTextEncodeSDXL",
+        "CLIPSetLastLayer",
+        "CLIPLoader",
+        "DualCLIPLoader",
+        "TripleCLIPLoader",
+        "CLIPVisionLoader",
+        "CLIPVisionEncode",
+        "UNETLoader",
+        "VAELoader",
+        "VAEDecode",
+        "VAEEncode",
+        "VAEEncodeForInpaint",
+        "KSampler",
+        "KSamplerAdvanced",
+        "SamplerCustom",
+        "SamplerCustomAdvanced",
+        "BasicScheduler",
+        "KarrasScheduler",
+        "ExponentialScheduler",
+        "PolyexponentialScheduler",
+        "VPScheduler",
+        "EmptyLatentImage",
+        "EmptySD3LatentImage",
+        "LatentUpscale",
+        "LatentUpscaleBy",
+        "LatentComposite",
+        "LatentBlend",
+        "LatentRotate",
+        "LatentFlip",
+        "LatentCrop",
+        "LatentFromBatch",
+        "RepeatLatentBatch",
+        "SaveImage",
+        "PreviewImage",
+        "LoadImage",
+        "LoadImageMask",
+        "LoadLatent",
+        "SaveLatent",
+        "LoraLoader",
+        "LoraLoaderModelOnly",
+        "ControlNetLoader",
+        "ControlNetApply",
+        "ControlNetApplyAdvanced",
+        "ControlNetApplySD3",
+        "DiffControlNetLoader",
+        "T2IAdapterLoader",
+        "UpscaleModelLoader",
+        "ImageUpscaleWithModel",
+        "ImageScale",
+        "ImageScaleBy",
+        "ImageCrop",
+        "ImagePadForOutpaint",
+        "ImageInvert",
+        "ImageBatch",
+        "ImageStitch",
+        "ImageCompositeMasked",
+        "ImageToMask",
+        "MaskToImage",
+        "SolidMask",
+        "InvertMask",
+        "CropMask",
+        "MaskComposite",
+        "ConditioningCombine",
+        "ConditioningConcat",
+        "ConditioningAverage",
+        "ConditioningSetArea",
+        "ConditioningSetMask",
+        "ConditioningZeroOut",
+        "ConditioningSetTimestepRange",
+        "ModelMergeSimple",
+        "ModelMergeBlocks",
+        "CLIPMergeSimple",
+        "ModelSamplingDiscrete",
+        "ModelSamplingContinuousEDM",
+        "ModelSamplingStableCascade",
+        "ModelSamplingSD3",
+        "ModelSamplingFlux",
+        "ModelSamplingAuraFlow",
+        "RescaleCFG",
+        "FreeU",
+        "FreeU_V2",
+        "HypernetworkLoader",
+        "GLIGENLoader",
+        "GLIGENTextBoxApply",
+        "StyleModelLoader",
+        "StyleModelApply",
+        "unCLIPConditioning",
+        "PhotoMakerLoader",
+        "PhotoMakerEncode",
+        "ImageOnlyCheckpointLoader",
+        "SVD_img2vid_Conditioning",
+        "InpaintModelConditioning",
+        "DifferentialDiffusion",
+        "SetLatentNoiseMask",
+        "Noise_EmptyNoise",
+        "RandomNoise",
+        "DisableNoise",
+        "KSamplerSelect",
+        "BasicGuider",
+        "CFGGuider",
+        "DualCFGGuider",
+        "SplitSigmas",
+        "FlipSigmas",
+        "PrimitiveNode",
+        "Reroute",
+        "Note",
+        "MarkdownNote",
+        "CLIPSave",
+        "CheckpointSave",
+        "ModelSave",
+        "VAESave",
+        "LoraSave",
+        "FluxGuidance",
+        "EmptyFlux2LatentImage",
+        "WanImageToVideo",
+        "Wan22ImageToVideoLatent",
+        "LTXVConditioning",
+        "EmptyLTXVLatentVideo",
+        "HunyuanVideo15Latent",
+        "AudioEncoderLoader",
+        "LoadAudio",
+        "SaveAudio",
+        "PreviewAudio",
+        "CLIPTextEncodeAudio"
+      ],
+      "repo": "https://github.com/comfyanonymous/ComfyUI"
+    },
+    {
+      "name": "ComfyUI-Impact-Pack",
+      "nodes": [
+        "FaceDetailer",
+        "FaceDetailerPipe",
+        "DetailerForEach",
+        "SAMLoader",
+        "ToBasicPipe",
+        "FromBasicPipe",
+        "AnyPipeToBasic",
+        "BasicPipeToDetailerPipe",
+        "BasicPipeToDetailerPipeSDXL",
+        "FromDetailerPipe",
+        "MaskDetailerPipe",
+        "EmptySegs",
+        "AddMask",
+        "ImpactSwitch"
+      ],
+      "repo": "https://github.com/ltdrdata/ComfyUI-Impact-Pack"
+    },
+    {
+      "name": "ComfyUI-Impact-Subpack",
+      "nodes": [
+        "UltralyticsDetectorProvider"
+      ],
+      "repo": "https://github.com/ltdrdata/ComfyUI-Impact-Subpack"
+    },
+    {
+      "name": "ComfyUI-KJNodes",
+      "nodes": [
+        "ColorMatch",
+        "GetImageSizeAndCount",
+        "ImageResizeKJ",
+        "ImageResizeKJv2",
+        "JoinStringMulti",
+        "AddLabel",
+        "LazySwitchKJ"
+      ],
+      "repo": "https://github.com/kijai/ComfyUI-KJNodes"
+    },
+    {
+      "name": "was-node-suite-comfyui",
+      "nodes": [
+        "Image Load",
+        "Text Multiline",
+        "CLIPSeg Masking",
+        "Text to Conditioning"
+      ],
+      "repo": "https://github.com/WASasquatch/was-node-suite-comfyui"
+    },
+    {
+      "name": "ComfyUI_IPAdapter_plus",
+      "nodes": [
+        "IPAdapterUnifiedLoader",
+        "IPAdapterUnifiedLoaderFaceID",
+        "IPAdapterModelLoader",
+        "IPAdapterInsightFaceLoader",
+        "IPAdapterSimple",
+        "IPAdapterAdvanced",
+        "IPAdapter",
+        "IPAdapterFaceID",
+        "IPAdapterEncoder",
+        "IPAdapterCombineEmbeds"
+      ],
+      "patterns": [
+        {
+          "prefix": "IPAdapter"
+        }
+      ],
+      "repo": "https://github.com/cubiq/ComfyUI_IPAdapter_plus"
+    },
+    {
+      "name": "comfyui_controlnet_aux",
+      "nodes": [
+        "AIO_Preprocessor",
+        "DWPreprocessor",
+        "OpenposePreprocessor",
+        "CannyEdgePreprocessor",
+        "DepthAnythingV2Preprocessor",
+        "PixelPerfectResolution",
+        "HEDPreprocessor",
+        "LineArtPreprocessor",
+        "LineartStandardPreprocessor",
+        "TilePreprocessor",
+        "ScribblePreprocessor",
+        "PiDiNetPreprocessor",
+        "TEEDPreprocessor",
+        "DensePosePreprocessor",
+        "AnimeFace_SemSegPreprocessor",
+        "Manga2Anime_LineArt_Preprocessor",
+        "TTPlanet_TileGF_Preprocessor",
+        "TTPlanet_TileSimple_Preprocessor"
+      ],
+      "patterns": [
+        {
+          "suffix": "Preprocessor"
+        }
+      ],
+      "repo": "https://github.com/Fannovel16/comfyui_controlnet_aux"
+    },
+    {
+      "name": "rgthree-comfy",
+      "nodes": [
+        "Bookmark (rgthree)"
+      ],
+      "patterns": [
+        {
+          "suffix": "(rgthree)"
+        }
+      ],
+      "repo": "https://github.com/rgthree/rgthree-comfy"
+    },
+    {
+      "name": "ComfyUI-Custom-Scripts",
+      "nodes": [
+        "ShowText|pysssss",
+        "CheckpointLoader|pysssss"
+      ],
+      "patterns": [
+        {
+          "suffix": "|pysssss"
+        }
+      ],
+      "repo": "https://github.com/pythongosssss/ComfyUI-Custom-Scripts"
+    },
+    {
+      "name": "cg-use-everywhere",
+      "nodes": [
+        "Anything Everywhere"
+      ],
+      "patterns": [
+        {
+          "suffix": " Everywhere"
+        }
+      ],
+      "repo": "https://github.com/chrisgoringe/cg-use-everywhere"
+    },
+    {
+      "name": "ComfyUI-Crystools",
+      "nodes": [],
+      "patterns": [
+        {
+          "contains": "[Crystools]"
+        }
+      ],
+      "repo": "https://github.com/crystian/ComfyUI-Crystools"
+    },
+    {
+      "name": "ComfyUI-VideoHelperSuite",
+      "nodes": [
+        "VHS_VideoCombine"
+      ],
+      "patterns": [
+        {
+          "prefix": "VHS_"
+        }
+      ],
+      "repo": "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite"
+    },
+    {
+      "name": "efficiency-nodes-comfyui",
+      "nodes": [
+        "Efficient Loader",
+        "Eff. Loader SDXL",
+        "TSC_EfficientLoader",
+        "TSC_EfficientLoaderSDXL",
+        "KSampler (Efficient)",
+        "KSampler Adv. (Efficient)",
+        "KSampler SDXL (Eff.)",
+        "TSC_KSampler",
+        "TSC_KSampler_Advanced",
+        "TSC_KSampler_SDXL",
+        "TSC_LoRA_Stacker",
+        "TSC_Control_Net_Stacker"
+      ],
+      "patterns": [
+        {
+          "suffix": "(Efficient)"
+        },
+        {
+          "prefix": "TSC_"
+        }
+      ],
+      "repo": "https://github.com/jags111/efficiency-nodes-comfyui"
+    },
+    {
+      "name": "ComfyUI-GGUF",
+      "nodes": [
+        "UnetLoaderGGUF",
+        "DualCLIPLoaderGGUF"
+      ],
+      "patterns": [
+        {
+          "suffix": "GGUF"
+        }
+      ],
+      "repo": "https://github.com/city96/ComfyUI-GGUF"
+    },
+    {
+      "name": "ComfyUI-ReActor",
+      "nodes": [
+        "ReActorFaceSwap"
+      ],
+      "patterns": [
+        {
+          "prefix": "ReActor"
+        }
+      ],
+      "repo": "https://github.com/Gourieff/ComfyUI-ReActor"
+    },
+    {
+      "name": "ComfyUI-Florence2",
+      "nodes": [
+        "Florence2Run"
+      ],
+      "patterns": [
+        {
+          "prefix": "Florence2"
+        }
+      ],
+      "repo": "https://github.com/kijai/ComfyUI-Florence2"
+    },
+    {
+      "name": "ComfyUI_UltimateSDUpscale",
+      "nodes": [
+        "UltimateSDUpscale"
+      ],
+      "repo": "https://github.com/ssitu/ComfyUI_UltimateSDUpscale"
+    },
+    {
+      "name": "ComfyUI_essentials",
+      "nodes": [
+        "FluxSamplerParams+"
+      ],
+      "repo": "https://github.com/cubiq/ComfyUI_essentials"
+    },
+    {
+      "name": "ComfyUI-Manager",
+      "nodes": [],
+      "repo": "https://github.com/Comfy-Org/ComfyUI-Manager"
+    }
+  ]
+}
